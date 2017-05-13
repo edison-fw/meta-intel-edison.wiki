@@ -1,0 +1,1 @@
+Update done to make it build with Morty, some changes need to meta-intel-iot-middleware too.
