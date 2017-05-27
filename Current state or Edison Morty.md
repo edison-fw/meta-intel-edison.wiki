@@ -1,0 +1,74 @@
+# Current state of Edison Morty
+##Building
+
+Unlike `Yocto Poke dizzy`, `morty` will build under Ubuntu 17.04 (zesty), albeit with a warning. If all is well, this should be the only warning your receive while building.
+
+Currently Yocto builds the following components (found under 'out/current/build/tmp/deploy/images/edison/') when you run:
+
+        bitbake -k edison-mage
+
+1.  The u-boot image `u-boot.bin`  
+    This is currently not working. I guess the recipe needs a bit more work. If you use this image, the Edison will not boot and you will need recovery. Yocto will correctly clone `github.com.andy-shev.u-boot.git` (in `bbcache/downloads/git2`). You are better off to clone this and follow the instructions in [Build and Flash U-Boot outside of Yocto](Build and flash U-Boot separately.md).
+
+2.  The modules gzip file `modules-edison.tgz`.  
+    If you are feeling adventurous, you can ungzip this in the root of your current image and see if you are able to boot that using the Vanilla kernel.
+
+3.  The rootfs `edison-image-edison.ext4`.  
+    This you can write to your sdcard. Take care: the following command will erase everything on your sdcard:
+    
+        sudo dd bs=1M if=edison-image-edison.ext4 of=/dev/sdX && sync
+
+    Make absolutely sure you know the device representing the sdcard, on my system it was `/dev/sdb`.
+
+Further, the following command will build a kernel with built-in `initramfs`, that will be able to boot the `rootfs` on the sdcard:
+
+        bitbake -R conf/initramfs.conf core-image-minimal-initramfs
+
+4.  The `cpio` holding the `initramfs`: `core-image-minimal-initramfs-edison.cpio.gz`  
+    We will not be using this.
+
+5.  The kernel with the built-in `initramfs` `bzImage-initramfs-edison.bin`.  
+    We will put this on the internal mmc partition `/dev/mmcblk0p9`. 
+
+    Before you can copy the file there we need to format this partition (don't worry, this will not disturb operation of your current image as it was previously used for OTA (over the air) updates, but that feature is no longer supported.  While running the original Intel® provided firmware, create a FAT file system on device 0:9. (If you don't, and save files on the originally-available file system, they will not be visible from U-Boot.)
+
+        mkfs.vfat -F32 -I /dev/mmcblk0p9
+
+    Reboot the Edison.
+
+    Mount the Edison's now-visible drive on the host computer (using the extra USB cable). Copy the just-built Linux image  to the Edison drive:
+
+        cp linux-next/arch/x86/boot/bzImage /<path-to-Edison-drive>/bzImage-initramfs
+
+    Alternatively, on the edison:
+
+        mount /dev/mmcblk0p9 /mnt
+
+    And if you have sshd running on the edison, from your host:
+
+        scp bzImage root@edison:
+
+    Then on the Edison:
+
+        mv bzImage /mnt/bzImage-initramfs
+        umount /mnt
+
+    Or all the above from KDE's Dolphin using the `path fish://root@edison`
+
+## Working
+1.  `systemd`
+
+2.  `connman`
+    Connects wifi and ethernet (SMSC9514 USB 4p+LAN hub). You might (not sure) need to `systemctl enable connman && systemctl start connman` once.
+
+3.  `sshd` starts automatically
+
+4.  `systemctl start blink-led` start the blinking LED.
+
+## Not working yet
+1.  Building a complete image that you can flash with `flashall.sh`.
+    Instead we use a manual installation that does not break your existing image.
+
+2.  `fw_setenv/fw_printenv`
+
+3.  `mraa` probably needs to be ported. If not only because the name of the serial port changed from `ttyMFD2` to linux standard `ttyS2`.
