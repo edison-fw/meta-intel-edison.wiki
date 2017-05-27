@@ -1,5 +1,5 @@
 # Current state of Edison Morty
-##Building
+## Building
 
 Unlike `Yocto Poke dizzy`, `morty` will build under Ubuntu 17.04 (zesty), albeit with a warning. If all is well, this should be the only warning your receive while building.
 
@@ -8,7 +8,7 @@ Currently Yocto builds the following components (found under 'out/current/build/
         bitbake -k edison-mage
 
 1.  The u-boot image `u-boot.bin`  
-    This is currently not working. I guess the recipe needs a bit more work. If you use this image, the Edison will not boot and you will need recovery. Yocto will correctly clone `github.com.andy-shev.u-boot.git` (in `bbcache/downloads/git2`). You are better off to clone this and follow the instructions in [Build and Flash U-Boot outside of Yocto](Build and flash U-Boot separately.md).
+    This is currently not working. I guess the recipe needs a bit more work. If you use this image, the Edison will not boot and you will need recovery. Yocto will correctly clone `github.com.andy-shev.u-boot.git` (in `bbcache/downloads/git2`). You are better off to clone this and follow the instructions in [Build and Flash U-Boot outside of Yocto](https://github.com/htot/meta-intel-edison/wiki/Build-and-flash-U-Boot-separately).
 
 2.  The modules gzip file `modules-edison.tgz`.  
     If you are feeling adventurous, you can ungzip this in the root of your current image and see if you are able to boot that using the Vanilla kernel.
