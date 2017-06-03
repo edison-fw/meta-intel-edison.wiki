@@ -97,6 +97,24 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
 4.  `systemctl start blink-led` start the blinking LED.
 
+5.  SMSC LAN9514 4p usb/ethernet hub works without configuration
+
+6.  Wifi works
+
+    To configure:
+    
+    `connmanctl`  
+    `agent on`  
+    `enable wifi`
+    `scan wifi`  
+    `services`  
+    `connect wifi_12345678_123......910_managed_psk`
+    enter your password
+
+7.  `fw_setenv / fw_printenv`
+
+8.  The partition holding the kernel is overmounted on /boot. You can update the kernel by building a new one and overwriting the one in /boot (you might want to rename the existing one first). Don't forget to `umount /boot` after this and wait a little before you `reboot`.
+
 ## Not working yet
 1.  Building a complete image that you can flash with `flashall.sh`.
     Instead we use a manual installation that does not break your existing image.
