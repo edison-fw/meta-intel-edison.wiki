@@ -11,7 +11,7 @@
     
 6. switch to Andy Shevshenko's kernel https://github.com/andy-shev/linux/tree/eds (done)
 
-    This work is in the morty branch and is highly experimental. Read on about what works, what not and how to get this working in [Current state of Edison Morty](https://github.com/htot/meta-intel-edison/wiki/Current-state-or-Edison-Morty "Current state of Edison Morty").
+    This work is in the morty branch and is highly experimental. Read on about what works, what not and how to get this working in [Current state of Edison Morty](https://github.com/htot/meta-intel-edison/wiki/Current-state-of-Edison-Morty "Current state of Edison Morty").
 
 
 7. switch to 64-bit kernel
