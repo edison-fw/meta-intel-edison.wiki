@@ -3,9 +3,41 @@
 
 Unlike `Yocto Poke dizzy`, `morty` will build under Ubuntu 17.04 (zesty), albeit with a warning. If all is well, this should be the only warning your receive while building.
 
+First you need to setup the environment.
+
+1- Prepare your workspace:
+
+        mkdir my_Edison_Workspace
+
+2- Get this layer:
+
+        git clone git@github.com:htot/meta-intel-edison.git
+
+3- Make things easier with 'make':
+
+        ln -s meta-intel-edison/utils/Makefile.mk Makefile
+
+4- Checkout the version you want to use:
+
+        cd meta-intel-edison
+
+        git checkout morty
+
+5- Download all the needed dependencies:
+
+        make setup
+
+6- Build Intel Edison Yocto distribution:
+
+Change to the correct directory as instructed by the script.
+
+        cd /.../my_Edison_Workspace/test/out/linux64
+
+        source poky/oe-init-build-env
+
 Currently Yocto builds the following components (found under 'out/current/build/tmp/deploy/images/edison/') when you run:
 
-        bitbake -k edison-mage
+        bitbake -k edison-image
 
 1.  The u-boot image `u-boot.bin`  
     This is currently not working. I guess the recipe needs a bit more work. If you use this image, the Edison will not boot and you will need recovery. Yocto will correctly clone `github.com.andy-shev.u-boot.git` (in `bbcache/downloads/git2`). You are better off to clone this and follow the instructions in [Build and Flash U-Boot outside of Yocto](https://github.com/htot/meta-intel-edison/wiki/Build-and-flash-U-Boot-separately).
@@ -69,6 +101,4 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 1.  Building a complete image that you can flash with `flashall.sh`.
     Instead we use a manual installation that does not break your existing image.
 
-2.  `fw_setenv/fw_printenv`
-
-3.  `mraa` probably needs to be ported. If not only because the name of the serial port changed from `ttyMFD2` to linux standard `ttyS2`.
+2.  `mraa` probably needs to be ported. If not only because the name of the serial port changed from `ttyMFD2` to linux standard `ttyS2`.
