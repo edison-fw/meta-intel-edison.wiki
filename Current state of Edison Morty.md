@@ -52,6 +52,14 @@ Currently Yocto builds the following components (found under 'out/current/build/
 
     Make absolutely sure you know the device representing the sdcard, on my system it was `/dev/sdb`.
 
+    I need to check and repair the disk after this. I use GParted for this. But on the command line it should be:
+
+        e2fsck -f -y -v -C 0 /dev/sdX
+
+    and
+
+        resize2fs -p /dev/sdX
+
 Further, the following command will build a kernel with built-in `initramfs`, that will be able to boot the `rootfs` on the sdcard:
 
         bitbake -R conf/initramfs.conf core-image-minimal-initramfs
@@ -72,7 +80,11 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
         cp linux-next/arch/x86/boot/bzImage /<path-to-Edison-drive>/bzImage-initramfs
 
-    Alternatively, on the edison:
+    Alternatively, on the edison (with the original firmware):
+
+        mount /dev/mmcblk0p9 /mnt
+
+    (Or, on the edison with the morty firmware, copy the file to /boot, don't forget to unmount and reboot after that).
 
         mount /dev/mmcblk0p9 /mnt
 
@@ -101,6 +113,20 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
 6.  Wifi works
 
+    It may be soft blocked. To unblock:
+
+        root@edison:~# rfkill list
+        
+        # 0: phy0: wlan
+        #    Soft blocked: yes
+        #    Hard blocked: no
+        
+        root@edison:~# rfkill unblock 0
+        root@edison:~# rfkill list
+        # 0: phy0: wlan
+	    #    Soft blocked: no
+	    #    Hard blocked: no
+
     To configure:
     
     `connmanctl`  
@@ -114,6 +140,50 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 7.  `fw_setenv / fw_printenv`
 
 8.  The partition holding the kernel is overmounted on /boot. You can update the kernel by building a new one and overwriting the one in /boot (you might want to rename the existing one first). Don't forget to `umount /boot` after this and wait a little before you `reboot`.
+
+9.  Bluetooth works
+
+    There is still a bluetooth-rfkill-event recipe that I need to remove. But for now it causes no harm.
+
+    To get bluetooth working, you first need to attach it with the following command:
+
+        btattach -B /dev/ttyS0 -P bcm -S 3000000&
+
+    Do not use hciattach! This is an important step as it powers on the bluetooth module and causes the kernel to load the firmware. The device will be unpowered whan btattach terminates, hence the '&' at the end. We will probably need a systemd service to start this automatically.
+
+    It may be soft blocked. To unblock:
+    
+        root@edison:~# rfkill list
+        # 0: phy0: wlan
+        #         Soft blocked: no
+        #        Hard blocked: no
+        # 1: hci0: bluetooth
+        #         Soft blocked: yes
+        #         Hard blocked: no
+        root@edison:~# rfkill unblock 1
+        root@edison:~# rfkill list
+        # 0: phy0: wlan
+        #         Soft blocked: no
+        #         Hard blocked: no
+        # 1: hci0: bluetooth
+        #         Soft blocked: no
+        #         Hard blocked: no
+
+    To connect to other devices use:
+
+        bluetoothctl
+
+    and follow the instructions in [Intel Edison Bluetooth Guide](https://www.intel.com/content/dam/support/us/en/documents/edison/sb/edisonbluetooth_331704007.pdf)
+
+I have succeeded in paring 2 BT 4.0 devices and failed in paring a BT 2.0 device. I was able to get a wireless terminal using the following command on the Edison:
+
+        rfcomm watch /dev/rfcomm0 3 /sbin/agetty -L 115200 rfcomm0 xterm-256color
+
+    and on the client (laptop):
+
+        sudo rfcomm bind /dev/rfcomm0 ##:##:##:##:##:## 3
+
+        screen /dev/rfcomm0 115200
 
 ## Not working yet
 1.  Building a complete image that you can flash with `flashall.sh`.
