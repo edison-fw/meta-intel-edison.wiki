@@ -52,13 +52,21 @@ Currently Yocto builds the following components (found under 'out/current/build/
 
     Make absolutely sure you know the device representing the sdcard, on my system it was `/dev/sdb`.
 
+    Note: the device should not be mounted when writing to /dev/sdX. Please check if mounted in advance:
+
+        mount
+
+    And if necessary unmount:
+
+        sudo umount /dev/sdX
+
     I need to check and repair the disk after this. I use GParted for this. But on the command line it should be:
 
-        e2fsck -f -y -v -C 0 /dev/sdX
+        sudo e2fsck -f -y -v -C 0 /dev/sdX
 
     and
 
-        resize2fs -p /dev/sdX
+        sudo resize2fs -p /dev/sdX
 
 Further, the following command will build a kernel with built-in `initramfs`, that will be able to boot the `rootfs` on the sdcard:
 
@@ -147,7 +155,11 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
     To get bluetooth working, you first need to attach it with the following command:
 
-        btattach -B /dev/ttyS0 -P bcm -S 3000000&
+        systemctl start bluetooth_attach
+
+    To enable it by default:
+   
+        systemctl start bluetooth_attach
 
     Do not use hciattach! This is an important step as it powers on the bluetooth module and causes the kernel to load the firmware. The device will be unpowered whan btattach terminates, hence the '&' at the end. We will probably need a systemd service to start this automatically.
 
