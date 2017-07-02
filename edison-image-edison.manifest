@@ -26,7 +26,6 @@ bash-completion core2-32 2.4-r0
 bash-completion-dev core2-32 2.4-r0
 bash-dev core2-32 4.3.30-r0
 battery-voltage core2-32 1.0-r0
-bcm43340-bt all 1.0-r0
 bcm43340-fw all 6.20.190-r2
 binutils core2-32 2.27-r0
 blink-led core2-32 0.1-r0
@@ -253,6 +252,9 @@ libicutu57 core2-32 57.1-r0
 libicuuc57 core2-32 57.1-r0
 libidn11 core2-32 1.33-r0
 libitm1 core2-32 6.2.0-r0
+libjpeg-dev core2-32 1:1.5.0-r0
+libjpeg62 core2-32 1:1.5.0-r0
+libjson-c-dev core2-32 0.12-r0
 libjson-c2 core2-32 0.12-r0
 libkmod2 core2-32 23+git0+65a885df5f-r0
 libltdl7 core2-32 2.4.6-r0
@@ -264,9 +266,6 @@ libmosquittopp1 core2-32 1.4-r0
 libmount1 core2-32 2.28.1-r0
 libmpc3 core2-32 1.0.3-r0
 libmpfr4 core2-32 3.1.4-r0
-libmraa-dev core2-32 0.9.0-r0
-libmraa-doc core2-32 0.9.0-r0
-libmraa0 core2-32 0.9.0-r0
 libncurses5 core2-32 6.0+20160625-r0
 libncursesw5 core2-32 6.0+20160625-r0
 libnl-3-200 core2-32 1:3.2.28-r0
@@ -318,6 +317,7 @@ libtic5 core2-32 6.0+20160625-r0
 libticw5 core2-32 6.0+20160625-r0
 libtinfo5 core2-32 6.0+20160625-r0
 libtool core2-32 2.4.6-r0
+libturbojpeg0 core2-32 1:1.5.0-r0
 libudev1 core2-32 1:230+git0+3a74d4fc90-r0
 libusb-1.0-0 core2-32 1.0.20-r0
 libuuid1 core2-32 2.28.1-r0
@@ -336,6 +336,9 @@ mobile-broadband-provider-info core2-32 1:20151214-r0
 mosquitto core2-32 1.4-r0
 mosquitto-clients core2-32 1.4-r0
 mosquitto-dev core2-32 1.4-r0
+mraa core2-32 1.7.0-r0
+mraa-dev core2-32 1.7.0-r0
+mraa-doc core2-32 1.7.0-r0
 ncurses core2-32 6.0+20160625-r0
 ncurses-dev core2-32 6.0+20160625-r0
 ncurses-terminfo-base core2-32 6.0+20160625-r0
@@ -566,6 +569,7 @@ resize-rootfs core2-32 1.0-r0
 rpm core2-32 5.4.16-r0
 rpm-libs core2-32 5.4.16-r0
 run-postinsts all 1.0-r9
+screen core2-32 4.4.0-r0
 shadow core2-32 4.2.1-r0
 shadow-base core2-32 4.2.1-r0
 shadow-dev core2-32 4.2.1-r0
@@ -594,8 +598,8 @@ udev-hwdb core2-32 1:230+git0+3a74d4fc90-r0
 update-alternatives-opkg core2-32 0.3.2+git0+3ffece9bf1-r0
 update-rc.d all 0.7-r5
 update-rc.d-dev all 0.7-r5
-upm core2-32 0.4.1-r0
-upm-dev core2-32 0.4.1-r0
+upm core2-32 1.3.0-r0
+upm-dev core2-32 1.3.0-r0
 usbutils core2-32 008-r0
 util-linux core2-32 2.28.1-r0
 util-linux-agetty core2-32 2.28.1-r0
