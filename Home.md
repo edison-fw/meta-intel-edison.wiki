@@ -24,7 +24,7 @@ I am learning by doing and fortunately I'm a quick study. As Sir Isaac Newton ha
 
 Compared to the original Edison Images there are features I removed, because they didn't build. And if I have no interest in the feature, fixing it has low priority.
 
-There are also features that do build but don't work. MRAA is an example. This needs porting.
+There are also features that do build but don't work fully. MRAA is an example of this. It needs porting and have already started that. Working now: serial port (hsu) and gpio.
 
 And there are features that don't work but I haven't tested yet.
 
