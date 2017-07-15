@@ -4,7 +4,7 @@ The following instructions are being updated by Andy Shevshenko (0andriy) on the
 
 **The goal** is to get Intel Edison supported by U-Boot out-of-the-box.
 
-This work is not yet complete. However Andy is able to build a special version of u-boot with minimal amount of patches (already applied) that is able to boot a vanilla Linux kernel (x86 and amd64) from v4.7 and higher. 
+This work is not yet complete. However Andy is able to build a special version of u-boot with minimal amount of patches (already applied) that is able **(and needed)** to boot a vanilla Linux kernel (x86 and amd64) from v4.7 and higher. 
 He also provides a kernel with patches applied to run on Edison out of the box.
 
 See:
