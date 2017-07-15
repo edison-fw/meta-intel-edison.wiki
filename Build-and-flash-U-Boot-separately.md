@@ -37,8 +37,8 @@ Intructions
 
     otherwise skip this step.  
 
-##Flashing only u-boot
-To flash the Edison Arduino board you need to USB connections.
+### Flashing only u-boot
+To flash the Edison Arduino board you need 2 USB connections.
 
 1.    Connect the first USB cable to the USB port marked as 3 in the photograph below.
 
@@ -78,10 +78,10 @@ To flash the Edison Arduino board you need to USB connections.
         boot > reset  
         resetting ...  
 
-##Fixing up the u-boot envirnment
+### Fixing up the u-boot environment
 U-boot uses a sort of macro's that you can run after you have interrupted the boot process (see `run do_force_flash_os` above).
 
-Inside u-boot you can see this envirment by using the command:
+Inside u-boot you can see this environment by using the command:
 
         printenv
 
@@ -112,14 +112,14 @@ You can change a line by using `setenv/fw_setenv`.
 
     The parameters `root` and `rootfstype` tell the initramfs `init` script to mount `mmcblk1` (this should be your sdcard). It will wait for 30 seconds and search for `/sbin/init` on the `rootfs`. If the `rootfs` does not appear or `init` is not found it will mount all partitions possible and then fall back to a prompt for you to investigate the situation. The remaining parameters are passed on to the new `init` (`systemd`).
 
-##Flashall (old image)
+### Flashall (old image)
 If at any point you messed up the Edison or want to go back to the factory state, you need to flash the original image. The image actually consists of several parts, i.e. u-boot (boot loader), ifwi (intel firmware binaries), kernel and root file system. It should not be necessary except after you did Recovery (see below), but just in case of emergency you can download an [Edison 2.1 image](https://drive.google.com/open?id=0B272plWyW_YWcTlhX1IyZ0xDLUk) here.
 
 1.  Ungzip the file
 
 2.  Run sudo ./flashall.sh
 
-##Recovery
+### Recovery
 As described above, u-boot can update itself. However, if u-boot itself is broken (you built a non-functioning image) interrupted flashing, or whatever, if won't boot, and consequently won't be able to re-flash it self.
 
 Fortunately, u-boot is loaded by the PSH KERNEL (microkernel), and this can flash a new u-boot. For this the flashall script needs to be run with an option:
