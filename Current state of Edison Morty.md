@@ -187,7 +187,7 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
     and follow the instructions in [Intel Edison Bluetooth Guide](https://www.intel.com/content/dam/support/us/en/documents/edison/sb/edisonbluetooth_331704007.pdf)
 
-I have succeeded in paring 2 BT 4.0 devices and failed in paring a BT 2.0 device. I was able to get a wireless terminal using the following command on the Edison:
+    I have succeeded in paring 2 BT 4.0 devices and failed in paring a BT 2.0 device. I was able to get a wireless terminal using the following command on the Edison:
 
         rfcomm watch /dev/rfcomm0 3 /sbin/agetty -L 115200 rfcomm0 xterm-256color
 
@@ -197,8 +197,41 @@ I have succeeded in paring 2 BT 4.0 devices and failed in paring a BT 2.0 device
 
         screen /dev/rfcomm0 115200
 
+10. MRAA and UPM
+
+    `mraa` has been updated to v1.7.0, `upm` has been updated v1.3.0. High speed uart (HSU) works, gpio's should be working. But see below.
+
+11. `i2cdetect`
+
+    You need to insert the module i2c-dev first:
+
+        modprobe -i i2c-dev
+        i2cdetect -l
+        #i2c-3   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                       
+        #i2c-1   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                       
+        #i2c-6   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                       
+        #i2c-4   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                       
+        #i2c-2   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                       
+        #i2c-7   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                       
+        #i2c-5   i2c             Synopsys DesignWare I2C adapter         I2C adapter                                                                                                                                                                      
+        i2cdetect -r 1
+        #WARNING! This program can confuse your I2C bus, cause data loss and worse!
+        I will probe file /dev/i2c-1 using read byte commands.
+        I will probe address range 0x03-0x77.
+        Continue? [Y/n] 
+             0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+        00:          -- -- -- -- -- -- -- -- -- -- -- -- -- 
+        10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+        20: UU UU UU UU -- -- -- -- -- -- -- -- -- -- -- -- 
+        30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+        40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+        50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+        60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+        70: -- -- -- -- -- -- -- --                         
+    i2c-1 works, above is shown the multiplexers on the Arduino board are detected. Unfortunately i2c-6 (the bus on the arduino header) is not yet enabled.
+
 ## Not working yet
 1.  Building a complete image that you can flash with `flashall.sh`.
     Instead we use a manual installation that does not break your existing image.
 
-2.  `mraa` probably needs to be ported. If not only because the name of the serial port changed from `ttyMFD2` to linux standard `ttyS2`.
+2.  `mraa`: pinmuxing on vanilla linux is supposed to be done by devicetree or acpi, I have disabled that in mraa. However, DT and ACPI are not yet available, so for now enabling of HSU is done in the platform code in the kernel. i2c6 bus is not yet enabled, this needs a patch in the kernel. This means that Arduino shields that rely on i2c will not work for now. Not tested: spi, pwm and a/d converters, feel free to test your existing mraa based software and let me know
