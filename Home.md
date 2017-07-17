@@ -37,7 +37,7 @@ So, if you find a bug, please create an issue on Github. Fixing the issue will o
 
 3. provide a version with PREEMPT_RT kernel (done)
 
-4. fix up QA warnings (done)
+4. fix up QA warnings (done, but more to do)
 
 5. update poky to morty (done)
     
@@ -46,7 +46,7 @@ So, if you find a bug, please create an issue on Github. Fixing the issue will o
     This work is in the morty branch and is highly experimental. Read on about what works, what not and how to get this working in [Current state of Edison Morty](https://github.com/htot/meta-intel-edison/wiki/Current-state-of-Edison-Morty "Current state of Edison Morty").
 
 
-7. switch to 64-bit kernel
+7. switch to 64-bit kernel (done in branch morty-64)
 
 # What's in the rootfs and the initramfs?
 
