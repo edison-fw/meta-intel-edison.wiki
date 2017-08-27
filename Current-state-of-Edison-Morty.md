@@ -86,7 +86,7 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
     Mount the Edison's now-visible drive on the host computer (using the extra USB cable). Copy the just-built Linux image  to the Edison drive:
 
-        cp linux-next/arch/x86/boot/bzImage /<path-to-Edison-drive>/bzImage-initramfs
+        cp tmp/deploy/images/edison/bzImage-initramfs-edison.bin /<path-to-Edison-drive>/bzImage-initramfs
 
     Alternatively, on the edison (with the original firmware):
 
@@ -98,11 +98,11 @@ Further, the following command will build a kernel with built-in `initramfs`, th
 
     And if you have sshd running on the edison, from your host:
 
-        scp bzImage root@edison:
+        scp tmp/deploy/images/edison/bzImage-initramfs-edison.bin root@edison:
 
     Then on the Edison:
 
-        mv bzImage /mnt/bzImage-initramfs
+        mv bzImage-initramfs-edison.bin /mnt/bzImage-initramfs
         umount /mnt
 
     Or all the above from KDE's Dolphin using the `path fish://root@edison`
