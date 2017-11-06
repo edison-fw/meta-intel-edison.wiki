@@ -10,7 +10,7 @@ Here are Yocto recipies that build a working system image for the Intel Edison b
 ### [[0.3 What is here|0.3 What is here]]
 ### [[0.4 Bugs / features / testing|0.4 Bug feature testing]]
 ### [[0.5 Road map|0.5 Road map]]
-# [Prerequisites for building](URL)
+# [[1 Prerequisites for building|1 Prerequisites for building]]
 # [Setting up](URL)
 # [Building and installing the rootfs](URL)
 # [Building and installing the kernel](URL)
