@@ -5,11 +5,11 @@ Here are Yocto recipies that build a working system image for the Intel Edison b
 # Table of Contents
 
 ## 0 Introduction
-## [0.1 A word of warning](0.1 A word of warning)
-## [0.2 About me](0.2 About me)
-## [0.3 What is here](0.3 What is here)
-## [0.4 Bugs / features / testing](Bug feature testing)
-## [0.5 Road map](Road map)
+### [[0.1 A word of warning|0.1 A word of warning]]
+### [[0.2 About me|0.2 About me]]
+### [[0.3 What is here|0.3 What is here]]
+### [[0.4 Bugs / features / testing|0.4 Bug feature testing]]
+### [[0.5 Road map|0.5 Road map]]
 # [Prerequisites for building](URL)
 # [Setting up](URL)
 # [Building and installing the rootfs](URL)
