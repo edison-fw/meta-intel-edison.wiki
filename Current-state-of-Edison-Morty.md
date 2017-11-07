@@ -1,43 +1,4 @@
-# Current state of Edison Morty
-## Building
 
-Unlike `Yocto Poke dizzy`, `morty` will build under Ubuntu 17.04 (zesty), albeit with a warning. If all is well, this should be the only warning your receive while building.
-
-First you need to setup the environment.
-
-1- Prepare your workspace:
-
-        mkdir my_Edison_Workspace
-
-2- Get this layer:
-
-        git clone git@github.com:htot/meta-intel-edison.git
-
-3- Make things easier with 'make':
-
-        ln -s meta-intel-edison/utils/Makefile.mk Makefile
-
-4- Checkout the version you want to use:
-
-        cd meta-intel-edison
-
-        git checkout morty
-
-5- Download all the needed dependencies:
-
-        make setup
-
-6- Build Intel Edison Yocto distribution:
-
-Change to the correct directory as instructed by the script.
-
-        cd /.../my_Edison_Workspace/test/out/linux64
-
-        source poky/oe-init-build-env
-
-Currently Yocto builds the following components (found under 'out/current/build/tmp/deploy/images/edison/') when you run:
-
-        bitbake -k edison-image
 
 1.  The u-boot image `u-boot.bin`  
     This is currently not working. I guess the recipe needs a bit more work. If you use this image, the Edison will not boot and you will need recovery. Yocto will correctly clone `github.com.andy-shev.u-boot.git` (in `bbcache/downloads/git2`). You are better off to clone this and follow the instructions in [Build and Flash U-Boot outside of Yocto](https://github.com/htot/meta-intel-edison/wiki/Build-and-flash-U-Boot-separately).
@@ -45,28 +6,7 @@ Currently Yocto builds the following components (found under 'out/current/build/
 2.  The modules gzip file `modules-edison.tgz`.  
     If you are feeling adventurous, you can ungzip this in the root of your current image and see if you are able to boot that using the Vanilla kernel.
 
-3.  The rootfs `edison-image-edison.ext4`.  
-    This you can write to your sdcard. Take care: the following command will erase everything on your sdcard:
-    
-        sudo dd bs=1M if=edison-image-edison.ext4 of=/dev/sdX && sync
 
-    Make absolutely sure you know the device representing the sdcard, on my system it was `/dev/sdb`.
-
-    Note: the device should not be mounted when writing to /dev/sdX. Please check if mounted in advance:
-
-        mount
-
-    And if necessary unmount:
-
-        sudo umount /dev/sdX
-
-    I need to check and repair the disk after this. I use GParted for this. But on the command line it should be:
-
-        sudo e2fsck -f -y -v -C 0 /dev/sdX
-
-    and
-
-        sudo resize2fs -p /dev/sdX
 
 Further, the following command will build a kernel with built-in `initramfs`, that will be able to boot the `rootfs` on the sdcard:
 
