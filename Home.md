@@ -18,6 +18,8 @@ Here are Yocto recipies that build a working system image for the Intel Edison b
 ## 6 Build and flash U-Boot
 ### [[6.1 Building U-boot from within Yocto|6.1 Building U-boot from within Yocto]]
 ### [[6.2 Build and Flash U-Boot outside of Yocto|6.2 Build and Flash U-Boot outside of Yocto]]
+### [[6.3 Fixing up the u-boot environment|6.3 Fixing up the u-boot environment]]
+### [[6.4 Recovery|6.4 Recovery]]
 # [First boot](URL)
 # [Get Wifi to work](URL)
 # [Get Bluetooth to work](URL)
