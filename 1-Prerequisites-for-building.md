@@ -6,7 +6,7 @@ With Dizzy and Ubuntu 16.10 you will get errors related to makenod etc from pseu
 
 If you have a later version of Ubuntu you can net native build speeds by creating a container with Ubuntu 14.04, install and configure sshd, create a user for yourself, and install the required build environment (may be a bit to much):
 
-    sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat cpio python python3 libsdl1.2-dev xterm python3
+    sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat cpio python python3 libsdl1.2-dev xterm python3 libelf-dev
 
 Detailed Intel instruction are here: [https://software.intel.com/en-us/node/593591](https://software.intel.com/en-us/node/593591)
 
